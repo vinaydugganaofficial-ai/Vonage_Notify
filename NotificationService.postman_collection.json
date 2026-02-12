@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Notification Service - Vonage",
+    "_postman_id": "12345678-1234-5678-9012-abcdef123456",
+    "description": "Collection to test OTP, Price Drop, Liquidation, and Generic Alert events via Vonage WhatsApp API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Send OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"918179388667\",\n  \"event\": \"otp\",\n  \"otp\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/otp/send",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "otp", "send"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Price Drop Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"918179388667\",\n  \"event\": \"price_drop\",\n  \"coin\": \"BTC\",\n  \"value\": \"65000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/notify/event",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "notify", "event"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Liquidation Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"918179388667\",\n  \"event\": \"liquidation\",\n  \"coin\": \"ETH\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/notify/event",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "notify", "event"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generic Alert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"phone\": \"918179388667\",\n  \"event\": \"generic_alert\",\n  \"message\": \"System maintenance scheduled at 2AM.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/notify/event",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "notify", "event"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
